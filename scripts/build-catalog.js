@@ -16,9 +16,10 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const ROOT = path.resolve(__dirname, '..');
+const proyecto = path.resolve(__dirname, '..');
+const ROOT = path.join(proyecto, '_sitio');
 const OUT_DIR = path.join(ROOT, 'web', 'data');
-const REPO = 'GabAndGom/Brazo-de-4-grados-de-libertad';
+const REPO = 'machicado7359roman/Brazo-4GDL-Equipo';
 const RAMA = 'main';
 // Cloudflare Pages publica archivos de hasta 25 MB y GitHub Pages de hasta 100 MB.
 // Los más grandes se descargan directamente desde GitHub.
@@ -348,4 +349,32 @@ function construir() {
   if (sinConfig.length) console.log(`Aviso: config/archivos.json menciona archivos que no existen:\n  ${sinConfig.join('\n  ')}`);
 }
 
+// Conserva las URL de la página aunque los archivos estén agrupados por guía.
+// Solo publica material versionado, nunca registros ni credenciales locales.
+function prepararSitio() {
+  const rutas = Object.entries(require('../07-Web/rutas.json'))
+    .sort(([a], [b]) => b.length - a.length);
+  const archivos = execFileSync('git', ['ls-files', '-z'], { cwd: proyecto, encoding: 'utf8' });
+  const destinos = new Map();
+  for (const archivo of archivos.split('\0')) {
+    const regla = rutas.find(([origen]) => archivo === origen || archivo.startsWith(origen + '/'));
+    if (!regla) continue;
+    const destino = regla[1] + archivo.slice(regla[0].length);
+    if (destinos.has(destino)) throw new Error('Ruta web duplicada: ' + destino);
+    destinos.set(destino, archivo);
+  }
+  if (fs.existsSync(ROOT) && !fs.existsSync(path.join(ROOT, '.generado'))) {
+    throw new Error('La carpeta _sitio ya existe y contiene material ajeno al generador.');
+  }
+  fs.rmSync(ROOT, { recursive: true, force: true });
+  fs.mkdirSync(ROOT);
+  fs.writeFileSync(path.join(ROOT, '.generado'), '');
+  for (const [destino, archivo] of destinos) {
+    const salida = path.join(ROOT, destino);
+    fs.mkdirSync(path.dirname(salida), { recursive: true });
+    fs.copyFileSync(path.join(proyecto, archivo), salida);
+  }
+}
+
+prepararSitio();
 construir();

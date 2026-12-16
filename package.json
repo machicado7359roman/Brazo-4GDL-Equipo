@@ -5,6 +5,6 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-catalog.js",
-    "start": "node scripts/build-catalog.js && python3 -m http.server 8044"
+    "start": "node scripts/build-catalog.js && python -m http.server 8044 --directory _sitio"
   }
 }

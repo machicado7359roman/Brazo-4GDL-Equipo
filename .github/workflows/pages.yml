@@ -31,12 +31,9 @@ jobs:
         run: node scripts/build-catalog.js
       - name: Preparar sitio
         run: |
-          mkdir -p _site
-          cp -r index.html README.md manifest.webmanifest sw.js web planta documentos programas galeria repositorio equipo versiones _site/
-          rm -rf _site/documentos/desarrollo _site/repositorio/*/desarrollo   # material de trabajo: queda en el repositorio, no en la página
-          touch _site/.nojekyll
+          touch _sitio/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: _sitio
       - id: despliegue
         uses: actions/deploy-pages@v4

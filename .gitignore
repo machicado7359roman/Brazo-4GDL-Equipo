@@ -1,5 +1,7 @@
 # Lo genera scripts/build-catalog.js (GitHub Actions lo crea en cada despliegue)
+07-Web/web/data/
 web/data/
+_sitio/
 
 # Videos: se suben a YouTube y se enlazan en config/videos.json
 *.mp4
@@ -45,17 +47,19 @@ desktop.ini
 *~
 
 # App del gemelo digital
-programas/gemelo-digital/app/registro_gemelo.log
+05-Gemelo-y-PLC/gemelo-digital/app/registro_gemelo.log
 __pycache__/
-programas/gemelo-digital/app/_prueba_calibracion.json
-programas/gemelo-digital/app/usuarios.json
-programas/gemelo-digital/app/tls_*.pem
+05-Gemelo-y-PLC/gemelo-digital/app/_prueba_calibracion.json
+05-Gemelo-y-PLC/gemelo-digital/app/usuarios.json
+05-Gemelo-y-PLC/gemelo-digital/app/tls_*.pem
 
 # Respaldos de la base y telemetría local de la app (datos de cada PC, no se versionan)
-documentos/database/scripts/respaldos/
-programas/gemelo-digital/app/telemetria/
-programas/gemelo-digital/app/base_datos.json
+02-Fase-II/Lab-04-Identificacion-y-SQL/SQL/scripts/respaldos/
+05-Gemelo-y-PLC/gemelo-digital/app/telemetria/
+05-Gemelo-y-PLC/gemelo-digital/app/base_datos.json
 
 # Archivos de R (historial y datos de sesión)
 .Rhistory
 .RData
+
+03-Fase-III/Lab-08-Modbus-y-cierre/Respaldos/respaldos/
